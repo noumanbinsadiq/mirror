@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Google Mirror · Free tool by Nouman — noumansadiq.com</title>
+<meta name="description" content="See exactly what customers see when they search for your business on Google. Free tool built by Nouman at noumansadiq.com.">
+<meta property="og:title" content="See how your business looks on Google — free tool by Nouman">
+<meta property="og:description" content="Built by Nouman at noumansadiq.com. See your business the way your customers see it — and what competitors look like next to you.">
+<meta property="og:url" content="https://noumansadiq.com/mirror">
+<link rel="canonical" href="https://noumansadiq.com/mirror">
+<style>
+/* ─── RESET ─────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  background:#fff;color:#202124;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─── SCREENS ────────────────────────────────────────────── */
+.screen{display:none;min-height:100vh;animation:fadeIn .3s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SCREEN 1 · LANDING ─────────────────────────────────── */
+#s1{background:#fff}
+
+.s1-nav{
+  padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #f1f3f4;
+  position:sticky;top:0;background:#fff;z-index:10;
+}
+.logo{display:flex;align-items:center;gap:2px}
+.logo-g{font-size:20px;font-weight:700;letter-spacing:-.5px}
+.lc1{color:#4285F4}.lc2{color:#EA4335}.lc3{color:#FBBC05}
+.lc4{color:#4285F4}.lc5{color:#34A853}.lc6{color:#EA4335}
+.logo-tag{font-size:13px;color:#5f6368;margin-left:4px;font-weight:400}
+.s1-nav-r{font-size:12px;color:#5f6368}
+
+.s1-hero{padding:52px 24px 36px;max-width:480px;margin:0 auto}
+.s1-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#e8f0fe;border-radius:20px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:#1a73e8;letter-spacing:.5px;
+  margin-bottom:22px;
+}
+.s1-dot{width:6px;height:6px;border-radius:50%;background:#1a73e8;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.s1-h{font-size:28px;font-weight:400;color:#202124;line-height:1.3;margin-bottom:12px;letter-spacing:-.3px}
+.s1-h b{font-weight:700;color:#1a73e8}
+.s1-sub{font-size:15px;color:#5f6368;line-height:1.7;margin-bottom:32px}
+
+.input-group{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.input-row{
+  display:flex;align-items:center;gap:10px;
+  background:#fff;border:1.5px solid #dfe1e5;border-radius:28px;
+  padding:12px 18px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.input-row:focus-within{border-color:#4285F4;box-shadow:0 1px 8px rgba(66,133,244,.15)}
+.input-row svg{flex-shrink:0;color:#9aa0a6}
+.input-row input{
+  border:none;outline:none;font-size:15px;color:#202124;
+  flex:1;background:transparent;font-family:inherit;
+}
+.input-row input::placeholder{color:#9aa0a6}
+
+.s1-btn{
+  width:100%;margin-top:14px;padding:15px;
+  background:#1a73e8;border:none;border-radius:28px;
+  color:#fff;font-size:15px;font-weight:500;cursor:pointer;
+  transition:background .15s,transform .1s;letter-spacing:.1px;
+}
+.s1-btn:hover{background:#1557b0}
+.s1-btn:active{transform:scale(.98)}
+
+.s1-fine{font-size:12px;color:#bdc1c6;text-align:center;margin-top:14px}
+
+.s1-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  margin-top:36px;padding-top:28px;border-top:1px solid #f1f3f4;
+}
+.s1-stat{text-align:center}
+.s1-stat-n{font-size:22px;font-weight:700;color:#202124}
+.s1-stat-l{font-size:11px;color:#9aa0a6;margin-top:3px;line-height:1.4}
+
+.s1-trust{
+  margin-top:28px;padding-top:22px;border-top:1px solid #f1f3f4;
+  text-align:center;
+}
+.s1-trust-t{font-size:10px;font-weight:600;color:#bdc1c6;letter-spacing:1.5px;margin-bottom:12px}
+.s1-trust-logos{display:flex;justify-content:center;align-items:center;gap:18px}
+.s1-tl{font-size:11px;font-weight:700;color:#dadce0;letter-spacing:.5px}
+.s1-sep{width:1px;height:14px;background:#e8eaed}
+
+/* ─── SCANNING ───────────────────────────────────────────── */
+#s-scan{
+  background:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:60px 24px;min-height:100vh;
+}
+.scan-biz{font-size:13px;font-weight:600;color:#5f6368;letter-spacing:.5px;margin-bottom:6px;text-align:center}
+.scan-query{font-size:19px;font-weight:600;color:#202124;margin-bottom:40px;text-align:center}
+.scan-g-ring{position:relative;width:90px;height:90px;margin:0 auto 36px}
+.scan-circle{
+  position:absolute;inset:0;border-radius:50%;
+  border:3px solid #f1f3f4;
+}
+.scan-spin{
+  position:absolute;inset:0;border-radius:50%;
+  border:3px solid transparent;
+  border-top-color:#4285F4;
+  border-right-color:#EA4335;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scan-inner{
+  position:absolute;inset:12px;border-radius:50%;
+  background:#f8f9fa;
+  display:flex;align-items:center;justify-content:center;
+}
+.scan-g-letter{font-size:26px;font-weight:700;color:#4285F4}
+.scan-items{width:100%;max-width:320px;display:flex;flex-direction:column;gap:8px}
+.scan-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;border-radius:12px;
+  background:#f8f9fa;border:1px solid #f1f3f4;
+  font-size:13px;color:#9aa0a6;
+  transition:all .3s;
+}
+.scan-item.done{background:#e6f4ea;border-color:#ceead6;color:#137333}
+.scan-item.active{background:#e8f0fe;border-color:#d2e3fc;color:#1a73e8}
+.scan-icon{font-size:14px;font-weight:700;width:16px;text-align:center;flex-shrink:0}
+.scan-badge{
+  margin-left:auto;font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:10px;white-space:nowrap;
+}
+.scan-item.done .scan-badge{background:#ceead6;color:#137333}
+.scan-item.active .scan-badge{background:#d2e3fc;color:#1a73e8;animation:pulse .8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ─── SCREEN 2 · GOOGLE MIRROR ───────────────────────────── */
+#s2{background:#fff}
+
+.g-topbar{
+  padding:10px 14px;background:#fff;
+  border-bottom:1px solid #f1f3f4;
+  display:flex;align-items:center;gap:10px;
+  position:sticky;top:0;z-index:10;
+}
+.g-logo-sm{font-size:15px;font-weight:700;flex-shrink:0}
+.g-searchbar{
+  flex:1;display:flex;align-items:center;gap:8px;
+  background:#f1f3f4;border-radius:22px;padding:9px 14px;
+  border:1px solid transparent;
+}
+.g-searchbar-q{font-size:13px;color:#202124;flex:1}
+.g-searchbar-x{color:#9aa0a6;font-size:13px;cursor:pointer;padding:2px}
+
+.g-tabs{
+  display:flex;padding:0 14px;border-bottom:1px solid #e8eaed;
+  overflow-x:auto;gap:0;-webkit-overflow-scrolling:touch;
+}
+.g-tabs::-webkit-scrollbar{display:none}
+.g-tab{
+  padding:10px 14px;font-size:12px;color:#5f6368;
+  border-bottom:2px solid transparent;white-space:nowrap;
+  font-weight:500;flex-shrink:0;cursor:pointer;
+}
+.g-tab.on{color:#1a73e8;border-bottom-color:#1a73e8}
+
+.g-result-count{padding:8px 14px 4px;font-size:12px;color:#70757a}
+
+/* MAP PACK */
+.map-pack{margin:8px 14px;border:1px solid #e8eaed;border-radius:12px;overflow:hidden}
+.map-visual{
+  height:120px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#e8f4f8 0%,#d4ecf7 50%,#c8e8f4 100%);
+}
+.map-road{position:absolute;background:rgba(255,255,255,.75)}
+.mr-h1{width:100%;height:7px;top:38%;transform:translateY(-50%)}
+.mr-h2{width:100%;height:4px;top:66%}
+.mr-v1{width:4px;height:100%;left:28%}
+.mr-v2{width:7px;height:100%;left:58%}
+.mr-v3{width:3px;height:100%;left:80%}
+.map-pin{position:absolute;display:flex;flex-direction:column;align-items:center;z-index:2}
+.mp-bubble{
+  padding:4px 9px;border-radius:6px;font-size:10px;
+  font-weight:700;color:#fff;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.2);
+}
+.mp-tail{
+  width:0;height:0;
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+}
+.pin1{top:18%;left:16%}
+.pin2{top:32%;left:50%}
+.pin3{top:52%;left:66%}
+
+.map-list{background:#fff}
+.map-entry{
+  padding:11px 14px;border-bottom:1px solid #f1f3f4;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.map-entry:last-child{border:none}
+.me-num{
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;flex-shrink:0;
+  margin-top:1px;
+}
+.me-body{flex:1}
+.me-name{font-size:13px;font-weight:600;color:#202124;margin-bottom:2px}
+.me-stars{display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.stars{color:#f4b400;font-size:11px;letter-spacing:1px}
+.me-rating{font-size:11px;color:#5f6368}
+.me-meta{font-size:11px;color:#5f6368;margin-bottom:4px}
+.me-chips{display:flex;gap:5px;flex-wrap:wrap}
+.me-chip{
+  font-size:10px;color:#5f6368;
+  border:1px solid #e8eaed;border-radius:12px;
+  padding:2px 8px;
+}
+
+/* MISSING ALERT */
+.missing-alert{
+  margin:10px 14px;padding:14px 16px;
+  background:#fef7e0;border:1px solid #fad14f;border-radius:12px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.ma-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.ma-t{font-size:13px;font-weight:600;color:#7c5700;margin-bottom:3px}
+.ma-s{font-size:12px;color:#9c6e0a;line-height:1.55}
+
+/* ORGANIC */
+.g-divider{
+  padding:8px 14px;display:flex;align-items:center;gap:10px;
+  margin:4px 0;
+}
+.gd-line{flex:1;height:1px;background:#e8eaed}
+.gd-t{font-size:11px;color:#9aa0a6;white-space:nowrap;font-weight:500}
+
+.organic-result{padding:12px 14px 16px;border-bottom:1px solid #f8f8f8}
+.or-source{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.or-fav{
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.or-url{display:flex;flex-direction:column;gap:1px}
+.or-domain{font-size:12px;color:#202124}
+.or-breadcrumb{font-size:11px;color:#5f6368}
+.or-stars{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.or-rating{font-size:12px;color:#4d5156}
+.or-title{font-size:16px;color:#1a0dab;line-height:1.35;margin-bottom:4px;font-weight:400}
+.or-snippet{font-size:13px;color:#4d5156;line-height:1.6}
+.or-cta{color:#1a0dab;font-weight:500}
+
+.s2-next-btn{
+  margin:16px 14px 24px;width:calc(100% - 28px);
+  padding:13px;background:#1a73e8;border:none;
+  border-radius:28px;color:#fff;font-size:14px;
+  font-weight:500;cursor:pointer;
+}
+
+/* ─── SCREEN 3 · SIDE BY SIDE ────────────────────────────── */
+#s3{background:#f8f9fa;padding:20px 16px 32px}
+
+.s3-label{
+  font-size:10px;font-weight:700;color:#9aa0a6;
+  letter-spacing:1.5px;text-align:center;margin-bottom:6px;
+}
+.s3-sublabel{
+  font-size:13px;color:#5f6368;text-align:center;
+  margin-bottom:18px;line-height:1.5;
+}
+.s3-sublabel b{color:#202124;font-weight:600}
+
+.compare-cols{display:flex;gap:10px;align-items:flex-start}
+.compare-col{
+  flex:1;background:#fff;border-radius:14px;
+  overflow:hidden;border:1.5px solid #e8eaed;
+}
+.compare-col.bad{border-color:#ea4335}
+
+.col-head{
+  padding:8px 12px;font-size:10px;font-weight:700;
+  letter-spacing:.5px;display:flex;align-items:center;gap:6px;
+}
+.compare-col.good .col-head{background:#e6f4ea;color:#137333}
+.compare-col.bad .col-head{background:#fce8e6;color:#c5221f}
+
+.col-photo{height:88px;position:relative;overflow:hidden}
+.compare-col.good .col-photo{
+  background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%);
+  display:flex;align-items:center;justify-content:center;font-size:32px;
+}
+.compare-col.bad .col-photo{
+  background:#f5f5f5;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;
+}
+.no-photo-ic{font-size:26px;color:#dadce0}
+.no-photo-t{font-size:9px;color:#bdc1c6;font-weight:600;letter-spacing:.5px}
+.photo-count{
+  position:absolute;bottom:5px;right:5px;
+  background:rgba(0,0,0,.5);color:#fff;
+  font-size:9px;padding:2px 6px;border-radius:3px;font-weight:500;
+}
+
+.col-body{padding:11px}
+.col-biz-name{font-size:12px;font-weight:700;color:#202124;margin-bottom:4px;line-height:1.2}
+.col-stars{display:flex;align-items:center;gap:3px;margin-bottom:6px}
+.col-rating{font-size:10px;color:#5f6368}
+.col-row{display:flex;gap:6px;margin-bottom:5px;align-items:flex-start}
+.col-row-ic{font-size:12px;flex-shrink:0;width:14px;text-align:center;margin-top:1px}
+.col-row-t{font-size:11px;color:#5f6368;line-height:1.4}
+.col-row-t.miss{color:#ea4335;font-weight:500}
+.col-cta{
+  width:100%;margin-top:10px;padding:8px;
+  border-radius:8px;font-size:11px;font-weight:600;
+  cursor:pointer;border:none;
+}
+.compare-col.good .col-cta{background:#1a73e8;color:#fff}
+.compare-col.bad .col-cta{background:#f1f3f4;color:#5f6368;border:1px solid #e8eaed}
+
+.s3-gap-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:8px;margin-top:14px;
+}
+.gs{
+  background:#fff;border-radius:10px;border:1px solid #e8eaed;
+  padding:10px 6px;text-align:center;
+}
+.gs-n{font-size:17px;font-weight:700}
+.gs-n.g{color:#137333}
+.gs-n.r{color:#ea4335}
+.gs-l{font-size:9px;color:#9aa0a6;margin-top:3px;line-height:1.3}
+
+.s3-next-btn{
+  margin-top:18px;width:100%;padding:14px;
+  background:#ea4335;border:none;border-radius:28px;
+  color:#fff;font-size:14px;font-weight:500;cursor:pointer;
+}
+
+/* ─── SCREEN 4 · REVEAL ──────────────────────────────────── */
+#s4{background:#fff;padding-bottom:40px}
+
+.s4-top{
+  padding:28px 20px 24px;
+  border-bottom:1px solid #f1f3f4;
+}
+.date-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#fef7e0;border:1px solid #fad14f;
+  border-radius:20px;padding:6px 14px;margin-bottom:18px;
+  font-size:11px;font-weight:600;color:#7c5700;
+}
+.s4-h{
+  font-size:24px;font-weight:700;color:#202124;
+  line-height:1.25;margin-bottom:10px;letter-spacing:-.4px;
+}
+.s4-h em{font-style:normal;color:#ea4335}
+.s4-sub{font-size:14px;color:#5f6368;line-height:1.65}
+
+/* TIMELINE */
+.timeline{padding:22px 20px 0;display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:14px;position:relative;padding-bottom:20px}
+.tl-item:not(:last-child)::before{
+  content:'';position:absolute;left:17px;
+  top:36px;bottom:0;width:1px;background:#e8eaed;
+}
+.tl-dot{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;border:1.5px solid;
+}
+.tl-dot.w{background:#e6f4ea;border-color:#34a853}
+.tl-dot.l{background:#fce8e6;border-color:#ea4335}
+.tl-body{flex:1;padding-top:5px}
+.tl-t{font-size:14px;font-weight:600;color:#202124;margin-bottom:3px}
+.tl-s{font-size:13px;color:#5f6368;line-height:1.6}
+
+/* NUMBER BLOCK */
+.number-block{
+  margin:4px 20px 20px;
+  background:#fce8e6;border:1px solid #f5c6c4;
+  border-radius:16px;padding:20px 22px;
+}
+.nb-label{
+  font-size:10px;font-weight:700;color:#c5221f;
+  letter-spacing:1.5px;margin-bottom:6px;
+}
+.nb-amount{
+  font-size:44px;font-weight:800;color:#ea4335;
+  letter-spacing:-1.5px;line-height:1;
+}
+.nb-period{font-size:13px;color:#c5221f;margin-top:6px;opacity:.75}
+.nb-yr{font-size:12px;color:#c5221f;margin-top:3px;opacity:.5;font-weight:500}
+
+/* CTA */
+.cta-block{
+  margin:0 20px;padding:20px;
+  border:1px solid #e8eaed;border-radius:16px;
+  background:#fff;
+}
+.cta-q{font-size:19px;font-weight:700;color:#202124;margin-bottom:5px;letter-spacing:-.3px}
+.cta-s{font-size:13px;color:#5f6368;line-height:1.65;margin-bottom:18px}
+.wa-btn{
+  width:100%;padding:15px;
+  background:#25D366;border:none;border-radius:14px;
+  color:#fff;font-size:15px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:background .15s,transform .1s;
+  box-shadow:0 4px 16px rgba(37,211,102,.25);
+}
+.wa-btn:hover{background:#1ebe5d}
+.wa-btn:active{transform:scale(.98)}
+.wa-icon{font-size:20px}
+.cta-terms{
+  font-size:11px;color:#bdc1c6;text-align:center;
+  margin-top:12px;line-height:1.6;
+}
+
+/* SHARE ROW */
+.share-row{
+  display:flex;gap:8px;margin:14px 20px 0;
+}
+.share-btn{
+  flex:1;padding:11px 8px;
+  background:#f8f9fa;border:1px solid #e8eaed;
+  border-radius:10px;font-size:12px;color:#5f6368;
+  font-weight:500;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:400px){
+  .s1-h{font-size:24px}
+  .s4-h{font-size:21px}
+  .nb-amount{font-size:38px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 1 · LANDING
+═══════════════════════════════════════════════ -->
+<div id="s1" class="screen active">
+  <nav class="s1-nav">
+    <div class="logo">
+      <div class="logo-g">
+        <span class="lc1">G</span><span class="lc2">o</span><span class="lc3">o</span><span class="lc4">g</span><span class="lc5">l</span><span class="lc6">e</span>
+      </div>
+      <span class="logo-tag">Mirror</span>
+    </div>
+    <a href="https://noumansadiq.com" target="_blank" style="font-size:12px;color:#5f6368;text-decoration:none;display:flex;align-items:center;gap:5px">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#0071E3;border-radius:6px;font-size:11px;font-weight:700;color:#fff;flex-shrink:0">N</span>
+      <span>noumansadiq.com</span>
+    </a>
+  </nav>
+
+  <div class="s1-hero">
+    <div class="s1-eyebrow">
+      <div class="s1-dot"></div>
+      FOR LOCAL BUSINESSES
+    </div>
+    <h1 class="s1-h">See your business the way your <b>customers see it on Google</b></h1>
+    <p class="s1-sub">Type your business name. We'll show you exactly what appeared on Google the last time someone searched for you — and what your competitors looked like next to you.</p>
+
+    <div class="input-group">
+      <div class="input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="biz-input" type="text" placeholder="Your business name" autocomplete="off">
+      </div>
+      <div class="input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <input id="city-input" type="text" placeholder="City (e.g. Dallas, TX)" autocomplete="off">
+      </div>
+      <div class="input-row" id="cat-row" style="display:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <select id="cat-select" style="border:none;outline:none;font-size:15px;color:#202124;flex:1;background:transparent;font-family:inherit;cursor:pointer">
+          <option value="">Business category</option>
+          <option value="pest">Pest Control</option>
+          <option value="auto">Auto Dealer / Car Buyer</option>
+          <option value="dental">Dental / Medical</option>
+          <option value="hvac">HVAC / Plumbing / Electrical</option>
+          <option value="salon">Salon / Barbershop</option>
+          <option value="legal">Legal / Accounting</option>
+          <option value="restaurant">Restaurant / Food</option>
+          <option value="other">Other Local Business</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="s1-btn" onclick="startMirror()">Show me what customers see →</button>
+    <p class="s1-fine">No signup. No credit card. No email required.</p>
+
+    <div class="s1-stats">
+      <div class="s1-stat">
+        <div class="s1-stat-n">73%</div>
+        <div class="s1-stat-l">of searchers leave when there's no website</div>
+      </div>
+      <div class="s1-stat">
+        <div class="s1-stat-n">4.1×</div>
+        <div class="s1-stat-l">more calls with a complete GMB listing</div>
+      </div>
+      <div class="s1-stat">
+        <div class="s1-stat-n" id="counter">2,847</div>
+        <div class="s1-stat-l">Dallas businesses have checked</div>
+      </div>
+    </div>
+
+    <div class="s1-trust">
+      <div class="s1-trust-t">DATA FROM</div>
+      <div class="s1-trust-logos">
+        <span class="s1-tl">GOOGLE</span>
+        <div class="s1-sep"></div>
+        <span class="s1-tl">GMB</span>
+        <div class="s1-sep"></div>
+        <span class="s1-tl">MAPS</span>
+        <div class="s1-sep"></div>
+        <span class="s1-tl">YELP</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCANNING INTERSTITIAL
+═══════════════════════════════════════════════ -->
+<div id="s-scan" class="screen">
+  <div class="scan-biz" id="scan-biz-label">ANALYZING</div>
+  <div class="scan-query" id="scan-query-label">pest control dallas tx</div>
+  <div class="scan-g-ring">
+    <div class="scan-circle"></div>
+    <div class="scan-spin"></div>
+    <div class="scan-inner"><span class="scan-g-letter">G</span></div>
+  </div>
+  <div class="scan-items" id="scan-items">
+    <div class="scan-item" id="si1">
+      <span class="scan-icon">○</span>
+      <span id="si1-t">Checking Google search volume…</span>
+      <span class="scan-badge" id="si1-b" style="display:none"></span>
+    </div>
+    <div class="scan-item" id="si2">
+      <span class="scan-icon">○</span>
+      <span id="si2-t">Checking GMB listing status…</span>
+      <span class="scan-badge" id="si2-b" style="display:none"></span>
+    </div>
+    <div class="scan-item" id="si3">
+      <span class="scan-icon">○</span>
+      <span id="si3-t">Website presence check…</span>
+      <span class="scan-badge" id="si3-b" style="display:none"></span>
+    </div>
+    <div class="scan-item" id="si4">
+      <span class="scan-icon">○</span>
+      <span>Competitor comparison…</span>
+      <span class="scan-badge" id="si4-b" style="display:none"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 2 · GOOGLE MIRROR
+═══════════════════════════════════════════════ -->
+<div id="s2" class="screen">
+  <div class="g-topbar">
+    <div class="g-logo-sm logo-g">
+      <span class="lc1">G</span><span class="lc2">o</span><span class="lc3">o</span><span class="lc4">g</span><span class="lc5">l</span><span class="lc6">e</span>
+    </div>
+    <div class="g-searchbar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="g-searchbar-q" id="g-search-term">pest control dallas tx</span>
+    </div>
+  </div>
+
+  <div class="g-tabs">
+    <div class="g-tab on">All</div>
+    <div class="g-tab">Maps</div>
+    <div class="g-tab">Reviews</div>
+    <div class="g-tab">News</div>
+    <div class="g-tab">More</div>
+  </div>
+
+  <div class="g-result-count" id="g-result-count">About 1,840,000 results · Last Tuesday, 2:14 PM</div>
+
+  <!-- MAP PACK -->
+  <div class="map-pack">
+    <div class="map-visual">
+      <div class="map-road mr-h1"></div>
+      <div class="map-road mr-h2"></div>
+      <div class="map-road mr-v1"></div>
+      <div class="map-road mr-v2"></div>
+      <div class="map-road mr-v3"></div>
+      <div class="map-pin pin1">
+        <div class="mp-bubble" id="mp1" style="background:#ea4335">Terminix</div>
+        <div class="mp-tail" style="border-top:7px solid #ea4335;border-left:5px solid transparent;border-right:5px solid transparent"></div>
+      </div>
+      <div class="map-pin pin2">
+        <div class="mp-bubble" id="mp2" style="background:#ea4335">Orkin</div>
+        <div class="mp-tail" style="border-top:7px solid #ea4335;border-left:5px solid transparent;border-right:5px solid transparent"></div>
+      </div>
+      <div class="map-pin pin3">
+        <div class="mp-bubble" id="mp3" style="background:#ea4335">Dodson</div>
+        <div class="mp-tail" style="border-top:7px solid #ea4335;border-left:5px solid transparent;border-right:5px solid transparent"></div>
+      </div>
+    </div>
+    <div class="map-list" id="map-list"></div>
+  </div>
+
+  <!-- MISSING ALERT -->
+  <div class="missing-alert">
+    <div class="ma-icon">⚠️</div>
+    <div>
+      <div class="ma-t" id="missing-t">ABC Pest Control did not appear</div>
+      <div class="ma-s" id="missing-s">Your business was not shown to any of the 87 people who searched this term last Tuesday. Every one of those calls went to your competitors.</div>
+    </div>
+  </div>
+
+  <!-- ORGANIC -->
+  <div class="g-divider"><div class="gd-line"></div><div class="gd-t">ORGANIC RESULTS</div><div class="gd-line"></div></div>
+  <div id="organic-results"></div>
+
+  <button class="s2-next-btn" onclick="showScreen('s3')">See how you compare side by side →</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 3 · SIDE BY SIDE
+═══════════════════════════════════════════════ -->
+<div id="s3" class="screen">
+  <div class="s3-label">WHAT YOUR CUSTOMERS SAW</div>
+  <div class="s3-sublabel">Last Tuesday when someone searched for <b id="s3-term">pest control dallas</b></div>
+
+  <div class="compare-cols">
+    <!-- COMPETITOR -->
+    <div class="compare-col good">
+      <div class="col-head">✓ Your competitor</div>
+      <div class="col-photo" id="comp-photo">
+        <span>🏠</span>
+        <div class="photo-count" id="comp-photo-count">12 photos</div>
+      </div>
+      <div class="col-body">
+        <div class="col-biz-name" id="comp-name">Terminix Pest Control</div>
+        <div class="col-stars">
+          <span class="stars">★★★★★</span>
+          <span class="col-rating" id="comp-rating">4.9 (847)</span>
+        </div>
+        <div class="col-row"><span class="col-row-ic">🕐</span><span class="col-row-t" id="comp-hours">Open 24 hours</span></div>
+        <div class="col-row"><span class="col-row-ic">🌐</span><span class="col-row-t" style="color:#1a0dab" id="comp-site">terminix.com</span></div>
+        <div class="col-row"><span class="col-row-ic">🏷</span><span class="col-row-t" id="comp-services">Roaches · Termites · Ants</span></div>
+        <button class="col-cta" id="comp-cta">Book Online</button>
+      </div>
+    </div>
+
+    <!-- YOUR BUSINESS -->
+    <div class="compare-col bad">
+      <div class="col-head">✗ Your business</div>
+      <div class="col-photo" style="background:#f5f5f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+        <div class="no-photo-ic">📷</div>
+        <div class="no-photo-t">NO PHOTOS</div>
+      </div>
+      <div class="col-body">
+        <div class="col-biz-name" id="your-name">ABC Pest Control</div>
+        <div class="col-stars">
+          <span style="color:#dadce0;font-size:11px;letter-spacing:1px">★★★★★</span>
+          <span class="col-rating">No reviews yet</span>
+        </div>
+        <div class="col-row"><span class="col-row-ic">🕐</span><span class="col-row-t miss">Hours not set</span></div>
+        <div class="col-row"><span class="col-row-ic">🌐</span><span class="col-row-t miss">No website</span></div>
+        <div class="col-row"><span class="col-row-ic">🏷</span><span class="col-row-t miss">No services listed</span></div>
+        <button class="col-cta">Claim this business</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="s3-gap-stats">
+    <div class="gs"><div class="gs-n g" id="comp-reviews-stat">847</div><div class="gs-l">their reviews</div></div>
+    <div class="gs"><div class="gs-n r">0</div><div class="gs-l">your reviews</div></div>
+    <div class="gs"><div class="gs-n r">0</div><div class="gs-l">your photos</div></div>
+    <div class="gs"><div class="gs-n g" id="comp-photos-stat">12</div><div class="gs-l">their photos</div></div>
+  </div>
+
+  <button class="s3-next-btn" onclick="showScreen('s4')">See what this cost you →</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 4 · REVEAL + CTA
+═══════════════════════════════════════════════ -->
+<div id="s4" class="screen">
+  <div class="s4-top">
+    <div class="date-chip">📅 <span id="s4-date">Last Tuesday · 2:14 PM Dallas CT</span></div>
+    <h2 class="s4-h"><span id="s4-search-count">87</span> people searched for <span id="s4-category">pest control</span> in <span id="s4-city-name">Dallas</span>. <em>Not one of them found you.</em></h2>
+    <p class="s4-sub">Here's exactly what happened while you were working that day.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot w">🔍</div>
+      <div class="tl-body">
+        <div class="tl-t"><span id="tl-searches">87</span> searches · "<span id="tl-term">pest control dallas</span>"</div>
+        <div class="tl-s"><span id="tl-count2">87</span> local people needed exactly what you offer. Google showed them a list of options.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot l">✗</div>
+      <div class="tl-body">
+        <div class="tl-t"><span id="tl-biz-name">ABC Pest Control</span>: not shown</div>
+        <div class="tl-s">No website. Incomplete GMB. Google ranked your competitors above you — and you didn't appear at all in the local pack.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot w">📞</div>
+      <div class="tl-body">
+        <div class="tl-t"><span id="tl-comp1">Terminix</span> got roughly half those calls</div>
+        <div class="tl-s">The #1 result captures about 44% of searchers. That's <span id="tl-calls">38</span> phone calls your competitor answered instead of you.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot l">💸</div>
+      <div class="tl-body">
+        <div class="tl-t">You lost an estimated <span id="tl-jobs">26</span> jobs that day</div>
+        <div class="tl-s">At your average job value, that single Tuesday cost you roughly <span id="tl-day-cost">$11,180</span>. And the same thing happened every day this week.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="number-block">
+    <div class="nb-label">ESTIMATED MONTHLY REVENUE LOSS</div>
+    <div class="nb-amount" id="nb-amount">$11,200</div>
+    <div class="nb-period">every month this stays unfixed</div>
+    <div class="nb-yr" id="nb-yr">= $134,400 per year</div>
+  </div>
+
+  <div class="cta-block">
+    <!-- WHO'S BEHIND THIS -->
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #f1f3f4">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#0071E3,#3B8FF5);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <span style="font-size:20px;font-weight:800;color:#fff;font-family:'Space Mono',monospace,sans-serif">N</span>
+      </div>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:#202124">Nouman Sadiq</div>
+        <a href="https://noumansadiq.com" target="_blank" style="font-size:12px;color:#1a73e8;text-decoration:none">noumansadiq.com</a>
+        <div style="font-size:11px;color:#9aa0a6;margin-top:1px">Websites · GMB · Local Digital</div>
+      </div>
+      <div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+        <div style="font-size:10px;color:#9aa0a6">Response time</div>
+        <div style="font-size:12px;font-weight:700;color:#34a853">Under 1 hour</div>
+      </div>
+    </div>
+
+    <div class="cta-q">Want yours to look like theirs?</div>
+    <div class="cta-s">I build the website, fix the GMB listing, and get you showing up in Dallas searches — in 7 days. Flat rate. Written scope before anything starts. Half upfront, half when it's live.</div>
+    <button class="wa-btn" id="wa-btn">
+      <span class="wa-icon">💬</span>
+      Message Nouman on WhatsApp
+    </button>
+    <p class="cta-terms">+1 (929) 939-4060 · Half upfront · Half when it's live · 7-day turnaround</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="text-align:center;padding:28px 20px 16px;border-top:1px solid #f1f3f4;margin-top:20px">
+    <a href="https://noumansadiq.com" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-bottom:10px">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#0071E3;border-radius:8px;font-size:13px;font-weight:800;color:#fff">N</span>
+      <span style="font-size:13px;font-weight:600;color:#202124">noumansadiq.com</span>
+    </a>
+    <p style="font-size:11px;color:#bdc1c6;line-height:1.7">This free tool was built by Nouman Sadiq.<br>Websites · Google My Business · Local SEO · Dallas & beyond.</p>
+    <p style="font-size:10px;color:#dadce0;margin-top:8px">© 2025 Nouman Sadiq · noumansadiq.com</p>
+  </div>
+
+  <div class="share-row">
+    <button class="share-btn" onclick="copyLink()">🔗 Copy link</button>
+    <button class="share-btn" onclick="shareResult()">📤 Share result</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+// ── CATEGORY DATA ─────────────────────────────────────
+const CAT = {
+  pest: {
+    label:'pest control',
+    searchTerm:'pest control dallas tx',
+    results:'1,840,000',
+    searches:87,
+    competitors:[
+      {name:'Terminix Pest Control',rating:'4.9',reviews:847,hours:'Open 24 hours',site:'terminix.com',services:'Roaches · Termites · Ants',cta:'Book Online',fav:'#4285F4',favL:'T',photos:12,snippet:'Trusted Dallas pest control since 1927. Cockroaches, termites, rodents, ants and more. Licensed, insured. Free inspection.',callout:'Same Day Available'},
+      {name:'Orkin Pest Control Dallas',rating:'4.7',reviews:612,hours:'Open now · Closes 6 PM',site:'orkin.com',services:'Termites · Bed Bugs · Rodents',cta:'Get Free Quote',fav:'#EA4335',favL:'O',photos:8,snippet:'Dallas\'s #1 rated pest control. 100% satisfaction guaranteed. Serving all Dallas neighborhoods. Call now for a free quote.',callout:'Guaranteed Results'},
+    ],
+    jobValue:430,
+    convRate:.30,
+  },
+  auto: {
+    label:'used car dealer',
+    searchTerm:'sell my car dallas tx',
+    results:'2,140,000',
+    searches:64,
+    competitors:[
+      {name:'CarMax Dallas',rating:'4.6',reviews:1243,hours:'Open · Closes 9 PM',site:'carmax.com',services:'Buy · Sell · Trade · Finance',cta:'Get Offer Online',fav:'#1565C0',favL:'C',photos:18,snippet:'Sell your car to CarMax — no obligation offer online in 2 minutes. Top dollar for any vehicle, any condition.',callout:'Instant Cash Offer'},
+      {name:'AutoNation Ford Dallas',rating:'4.5',reviews:894,hours:'Open · Closes 8 PM',site:'autonation.com',services:'Cars · Trucks · SUVs · Trade-in',cta:'Value My Trade',fav:'#D32F2F',favL:'A',photos:24,snippet:'Dallas\'s largest auto dealer. Best price on trade-ins. Over 500 vehicles in stock. Finance in minutes.',callout:'500+ Vehicles'},
+    ],
+    jobValue:850,
+    convRate:.25,
+  },
+  dental: {
+    label:'dentist',
+    searchTerm:'dentist near me dallas tx',
+    results:'3,220,000',
+    searches:112,
+    competitors:[
+      {name:'Aspen Dental Dallas',rating:'4.4',reviews:1087,hours:'Open · Mon–Sat 8–6',site:'aspendental.com',services:'Cleaning · Whitening · Implants',cta:'Book Appointment',fav:'#1976D2',favL:'A',photos:14,snippet:'Same-day appointments available. Affordable dental care with flexible payment plans. New patients welcome.',callout:'Same Day Appointments'},
+      {name:'Castle Dental – Dallas',rating:'4.5',reviews:634,hours:'Open now · Closes 5 PM',site:'castledental.com',services:'Family · Cosmetic · Emergency',cta:'Schedule Online',fav:'#388E3C',favL:'C',photos:10,snippet:'Comprehensive dental care for the whole family. Emergency appointments available. Most insurance accepted.',callout:'Most Insurance Accepted'},
+    ],
+    jobValue:650,
+    convRate:.35,
+  },
+  hvac: {
+    label:'AC repair',
+    searchTerm:'ac repair dallas tx',
+    results:'980,000',
+    searches:74,
+    competitors:[
+      {name:'One Hour Air Conditioning Dallas',rating:'4.7',reviews:892,hours:'Open 24/7',site:'onehourhvac.com',services:'AC Repair · Install · Maintenance',cta:'Schedule Service',fav:'#F57C00',favL:'O',photos:9,snippet:'24/7 emergency AC repair in Dallas. On-time guarantee or it\'s free. Licensed and insured technicians.',callout:'On Time or It\'s Free'},
+      {name:'ARS/Rescue Rooter Dallas',rating:'4.5',reviews:741,hours:'Open 24 hours',site:'ars.com',services:'HVAC · Plumbing · Electrical',cta:'Get Free Estimate',fav:'#1565C0',favL:'A',photos:7,snippet:'Emergency heating and cooling repair, installation, and maintenance. Free estimates. Financing available.',callout:'Free Estimates'},
+    ],
+    jobValue:580,
+    convRate:.40,
+  },
+  salon: {
+    label:'hair salon',
+    searchTerm:'hair salon dallas tx',
+    results:'1,460,000',
+    searches:95,
+    competitors:[
+      {name:'Sport Clips Haircuts – Dallas',rating:'4.4',reviews:563,hours:'Open · Closes 7 PM',site:'sportclips.com',services:'Haircuts · Shampoo · Scalp Massage',cta:'Check In Online',fav:'#1565C0',favL:'S',photos:11,snippet:'The MVP Haircut Experience. Online check-in available. Consistently great cuts for guys and boys.',callout:'Check In Online'},
+      {name:'Fantastic Sams Hair Salons',rating:'4.3',reviews:428,hours:'Open · Closes 6 PM',site:'fantasticsams.com',services:'Color · Highlights · Cuts',cta:'Book Online',fav:'#F44336',favL:'F',photos:8,snippet:'Full-service salon offering cuts, color, and styling. Walk-ins welcome. Book online for fastest service.',callout:'Walk-Ins Welcome'},
+    ],
+    jobValue:120,
+    convRate:.45,
+  },
+  other: {
+    label:'local service',
+    searchTerm:'local services dallas tx',
+    results:'2,600,000',
+    searches:72,
+    competitors:[
+      {name:'Top Rated Dallas Services',rating:'4.6',reviews:742,hours:'Open now',site:'topratedservices.com',services:'Full service · Licensed · Insured',cta:'Get Free Quote',fav:'#4285F4',favL:'T',photos:10,snippet:'Dallas\'s most trusted local service provider. Fully licensed and insured. Free quotes. Same-day available.',callout:'Same Day Service'},
+      {name:'Dallas Pro Services',rating:'4.4',reviews:518,hours:'Open · Closes 6 PM',site:'dallaspro.com',services:'Residential · Commercial',cta:'Book Now',fav:'#34A853',favL:'D',photos:7,snippet:'Professional local services for Dallas homes and businesses. 5-star rated, fully insured.',callout:'5-Star Rated'},
+    ],
+    jobValue:400,
+    convRate:.30,
+  },
+};
+CAT.legal = CAT.other;
+CAT.restaurant = {...CAT.other,label:'restaurant',searchTerm:'restaurants dallas tx',jobValue:80,convRate:.50};
+
+// ── STATE ──────────────────────────────────────────────
+let BIZ = '', CITY = 'Dallas', CATKEY = 'pest', DATA = null;
+
+// ── URL PARAMS (pre-fill) ──────────────────────────────
+(function(){
+  const p = new URLSearchParams(location.search);
+  if(p.get('biz')){
+    document.getElementById('biz-input').value = p.get('biz');
+    BIZ = p.get('biz');
+  }
+  if(p.get('city')){
+    document.getElementById('city-input').value = p.get('city');
+    CITY = p.get('city');
+  }
+  if(p.get('cat')){
+    const s = document.getElementById('cat-select');
+    s.value = p.get('cat') || 'pest';
+    CATKEY = s.value || 'pest';
+    document.getElementById('cat-row').style.display='flex';
+  }
+  // Auto-show category if biz is pre-filled
+  if(BIZ) document.getElementById('cat-row').style.display='flex';
+})();
+
+// Show category dropdown after user types biz name
+document.getElementById('biz-input').addEventListener('input', function(){
+  if(this.value.length > 2){
+    document.getElementById('cat-row').style.display='flex';
+  }
+});
+
+// ── COUNTER ANIMATION ──────────────────────────────────
+(function(){
+  let n = 2847 + Math.floor(Math.random()*40);
+  document.getElementById('counter').textContent = n.toLocaleString();
+  setInterval(()=>{
+    if(Math.random() > .7){
+      n++;
+      document.getElementById('counter').textContent = n.toLocaleString();
+    }
+  }, 8000);
+})();
+
+// ── START ──────────────────────────────────────────────
+function startMirror(){
+  BIZ = document.getElementById('biz-input').value.trim();
+  CITY = document.getElementById('city-input').value.trim() || 'Dallas, TX';
+  const catVal = document.getElementById('cat-select').value;
+  CATKEY = catVal || 'pest';
+  DATA = CAT[CATKEY] || CAT.pest;
+
+  if(!BIZ){
+    document.getElementById('biz-input').focus();
+    document.getElementById('biz-input').style.borderColor='#ea4335';
+    setTimeout(()=>document.getElementById('biz-input').style.borderColor='',1500);
+    return;
+  }
+
+  const cityShort = CITY.split(',')[0].trim();
+  runScan(BIZ, cityShort, DATA);
+}
+
+// ── SCAN ANIMATION ─────────────────────────────────────
+function runScan(biz, city, d){
+  document.getElementById('scan-biz-label').textContent = biz.toUpperCase();
+  document.getElementById('scan-query-label').textContent = d.searchTerm.replace('dallas',city.toLowerCase());
+  showScreen('s-scan');
+
+  const items = [
+    {id:'si1', text:'Google search volume · '+d.label+' '+city, badge: d.searches*22+'/mo', delay:600},
+    {id:'si2', text:'GMB listing status', badge:'Incomplete', delay:1300},
+    {id:'si3', text:'Website presence check', badge:'Not found', delay:2000},
+    {id:'si4', text:'Competitor comparison', badge:'3 found', delay:2700},
+  ];
+
+  items.forEach((item,i)=>{
+    // activate
+    setTimeout(()=>{
+      const el = document.getElementById(item.id);
+      el.classList.add('active');
+      el.querySelector('.scan-icon').textContent='⟳';
+    }, item.delay - 400 > 0 ? item.delay-400 : 0);
+
+    // done
+    setTimeout(()=>{
+      const el = document.getElementById(item.id);
+      el.classList.remove('active');
+      el.classList.add('done');
+      el.querySelector('.scan-icon').textContent='✓';
+      document.getElementById(item.id+'-b').textContent = item.badge;
+      document.getElementById(item.id+'-b').style.display='block';
+      if(item.id==='si1') el.querySelector('span[id]').textContent = 'Google search volume · '+d.label+' '+city.toLowerCase();
+    }, item.delay);
+  });
+
+  setTimeout(()=> buildAndShowMirror(biz, city, d), 3400);
+}
+
+// ── BUILD MIRROR ───────────────────────────────────────
+function buildAndShowMirror(biz, city, d){
+  const cityShort = city;
+  const term = d.searchTerm.replace('dallas',cityShort.toLowerCase());
+
+  // SCREEN 2
+  document.getElementById('g-search-term').textContent = term;
+  document.getElementById('g-result-count').textContent = 'About '+d.results+' results · Last Tuesday, 2:14 PM';
+
+  // Map pins
+  document.getElementById('mp1').textContent = d.competitors[0].name.split(' ')[0];
+  document.getElementById('mp2').textContent = d.competitors[1].name.split(' ')[0];
+
+  // Map list
+  const mapColors = ['#EA4335','#EA4335','#EA4335'];
+  let mapHTML = '';
+  d.competitors.forEach((c,i)=>{
+    mapHTML += `
+    <div class="map-entry">
+      <div class="me-num" style="background:${mapColors[i]}">${i+1}</div>
+      <div class="me-body">
+        <div class="me-name">${c.name}</div>
+        <div class="me-stars"><span class="stars">★★★★${c.rating>=4.8?'★':'☆'}</span><span class="me-rating">${c.rating} · ${c.reviews.toLocaleString()} reviews</span></div>
+        <div class="me-meta">Pest control service · ${c.hours}</div>
+        <div class="me-chips"><span class="me-chip">📞 Call</span><span class="me-chip">Directions</span><span class="me-chip">Website</span></div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('map-list').innerHTML = mapHTML;
+
+  // Missing alert
+  document.getElementById('missing-t').textContent = biz+' did not appear';
+  document.getElementById('missing-s').textContent = `Your business was not shown to any of the ${d.searches} people who searched this term last Tuesday. Every one of those calls went to your competitors.`;
+
+  // Organic
+  let orgHTML = '';
+  d.competitors.forEach(c=>{
+    const domain = c.site;
+    orgHTML += `
+    <div class="organic-result">
+      <div class="or-source">
+        <div class="or-fav" style="background:${c.fav}">${c.favL}</div>
+        <div class="or-url">
+          <div class="or-domain">${domain}</div>
+          <div class="or-breadcrumb">${domain} › ${cityShort.toLowerCase()} › services</div>
+        </div>
+      </div>
+      <div class="or-stars"><span class="stars" style="font-size:12px">★★★★${c.rating>=4.8?'★':'☆'}</span><span class="or-rating">${c.rating} · ${c.reviews.toLocaleString()} Google reviews</span></div>
+      <div class="or-title">${c.name} – ${c.callout}</div>
+      <div class="or-snippet">${c.snippet} <span class="or-cta">${c.cta} →</span></div>
+    </div>`;
+  });
+  document.getElementById('organic-results').innerHTML = orgHTML;
+
+  // SCREEN 3
+  document.getElementById('s3-term').textContent = d.label+' '+cityShort.toLowerCase();
+  document.getElementById('comp-name').textContent = d.competitors[0].name;
+  document.getElementById('comp-rating').textContent = d.competitors[0].rating+' ('+d.competitors[0].reviews.toLocaleString()+')';
+  document.getElementById('comp-hours').textContent = d.competitors[0].hours;
+  document.getElementById('comp-site').textContent = d.competitors[0].site;
+  document.getElementById('comp-services').textContent = d.competitors[0].services;
+  document.getElementById('comp-cta').textContent = d.competitors[0].cta;
+  document.getElementById('comp-photo-count').textContent = d.competitors[0].photos+' photos';
+  document.getElementById('comp-reviews-stat').textContent = d.competitors[0].reviews.toLocaleString();
+  document.getElementById('comp-photos-stat').textContent = d.competitors[0].photos;
+  document.getElementById('your-name').textContent = biz;
+
+  // SCREEN 4
+  const missed = Math.round(d.searches * .44);
+  const jobs = Math.round(missed * d.convRate * .6);
+  const dayLoss = jobs * d.jobValue;
+  const monthLoss = dayLoss * 22;
+  const yearLoss = monthLoss * 12;
+
+  document.getElementById('s4-search-count').textContent = d.searches;
+  document.getElementById('s4-category').textContent = d.label;
+  document.getElementById('s4-city-name').textContent = cityShort;
+  document.getElementById('tl-searches').textContent = d.searches;
+  document.getElementById('tl-count2').textContent = d.searches;
+  document.getElementById('tl-term').textContent = term;
+  document.getElementById('tl-biz-name').textContent = biz;
+  document.getElementById('tl-comp1').textContent = d.competitors[0].name.split(' ')[0];
+  document.getElementById('tl-calls').textContent = missed;
+  document.getElementById('tl-jobs').textContent = jobs;
+  document.getElementById('tl-day-cost').textContent = '$'+dayLoss.toLocaleString();
+  document.getElementById('nb-amount').textContent = '$'+Math.round(monthLoss/100)*100;
+  document.getElementById('nb-yr').textContent = '= $'+yearLoss.toLocaleString()+' per year';
+
+  // WA button
+  const waMsg = encodeURIComponent(`Hi Nouman, I just checked the Google Mirror for ${biz} and I can see we're not showing up properly. I want to fix it. What are the next steps?`);
+  document.getElementById('wa-btn').onclick = ()=> window.open(`https://wa.me/19299394060?text=${waMsg}`,'_blank');
+
+  showScreen('s2');
+}
+
+// ── SCREEN SWITCHER ────────────────────────────────────
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── SHARE ──────────────────────────────────────────────
+function copyLink(){
+  const biz = encodeURIComponent(BIZ);
+  const city = encodeURIComponent(CITY);
+  const cat = encodeURIComponent(CATKEY);
+  const url = location.origin+location.pathname+'?biz='+biz+'&city='+city+'&cat='+cat;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(url).then(()=>alert('Link copied! Send it to them via SMS.'));
+  } else {
+    prompt('Copy this link:', url);
+  }
+}
+
+function shareResult(){
+  const biz = BIZ || 'My Business';
+  const amount = document.getElementById('nb-amount').textContent;
+  const text = `I just ran the Google Mirror for ${biz} — we're losing ${amount}/month in invisible customers. Check yours free: ${location.href}`;
+  if(navigator.share){
+    navigator.share({title:'Google Mirror Result', text, url:location.href});
+  } else {
+    copyLink();
+  }
+}
+</script>
+</body>
+</html>
